@@ -1,12 +1,36 @@
-# PHANTOM AI 0.3.2
+# MILA SCANNER
 
-Cloudflare Python Worker using the native Workers `fetch` API. Runtime dependencies are intentionally empty: no FastAPI, HTTPX, Pydantic, or ASGI adapter is installed into Pyodide.
+Cloudflare **Python Worker** for discovery and multi-horizon analysis of tokens across Solana and BNB.
+
+Agents:
+
+| Agent | Role |
+|-------|------|
+| **HUNTER** | Multi-source discovery. |
+| **SENTINEL** | Independent market-structure **risk** screen. |
+| **OVERMIND** | Independent project / narrative / community **potential** screen. |
 
 ## Endpoints
-- `/` — service status
-- `/health` — health check
-- `/api/agents` — registered agents and data source
-- `/api/hunt?limit=3&chain_id=eth` — bounded GeckoTerminal pool scan (max 3 results)
-- `/api/token/{address}?chain_id=eth` — token pool lookup and heuristic assessment
 
-SENTINEL and OVERMIND are heuristic market-screening components, not security audits or investment recommendations.
+| Path | Description |
+|------|-------------|
+| `/` | Dashboard (HTML) |
+| `/health` | Health + KV diagnostics |
+| `/api/agents` | Agent registry |
+| `/api/hunt?limit=12` | Full hunt + SENTINEL + OVERMIND |
+| `/api/token/{address}?chain_id=sol` | Direct token pairs |
+
+## Deploy (Cloudflare)
+
+```bash
+npx wrangler login
+npx wrangler kv:namespace create MILA_CACHE
+# put the id into wrangler.jsonc binding MILA_CACHE
+npx wrangler deploy
+```
+
+Optional secret:
+
+```bash
+npx wrangler secret put DEXAPRIKA_API_KEY
+```
