@@ -1,4 +1,4 @@
-"""PHANTOM AI Cloudflare Worker entry point."""
+"""MILA SCANNER Cloudflare Worker entry point."""
 import json
 from urllib.parse import urlparse
 from workers import Response, WorkerEntrypoint
@@ -10,7 +10,7 @@ class Default(WorkerEntrypoint):
     async def fetch(self, request):
         try:
             configure_kv(
-                self.env.PHANTOM_CACHE,
+                self.env.MILA_CACHE,
                 getattr(self.env, "DEXPAPRIKA_API_KEY", None),
             )
             parsed = urlparse(request.url)
@@ -37,7 +37,7 @@ class Default(WorkerEntrypoint):
         except Exception as exc:
             body = json.dumps(
                 {
-                    "system": "PHANTOM AI",
+                    "system": "MILA SCANNER",
                     "status": "error",
                     "message": type(exc).__name__,
                     "detail": str(exc)[:240],
