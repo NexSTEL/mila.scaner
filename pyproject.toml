@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "phantom-ai"
+name = "mila-scanner"
 version = "1.0.0"
-description = "PHANTOM AI — Pump.fun / PumpSwap token discovery and multi-horizon analysis for Cloudflare Python Workers"
+description = "MILA SCANNER — Token discovery and analysis for Cloudflare Python Workers"
 requires-python = ">=3.13"
 dependencies = []
 
